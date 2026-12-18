@@ -1,69 +1,204 @@
-import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+import { Header } from "@/components/header";
+import { AnnouncementBar } from "@/components/announcementBar";
+import { HeroSection } from "@/components/heroSection";
+
+const collections = [
+  {
+    name: "Lila",
+    description: "Douceur et délicatesse",
+    image: "/images/collections/lila.jpg",
+    slug: "lila",
+  },
+  {
+    name: "Shadow",
+    description: "Caractère et élégance",
+    image: "/images/collections/shadow.jpg",
+    slug: "shadow",
+  },
+  {
+    name: "Marley",
+    description: "Originalité et personnalité",
+    image: "/images/collections/marley.jpg",
+    slug: "marley",
+  },
+];
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <main className="min-h-screen overflow-hidden bg-transparent text-[#182132]">
+      <AnnouncementBar />
+      <Header />
+      <HeroSection />
+
+      {/* COLLECTION SIGNATURE */}
+      <section
+        id="collection-signature"
+        className="relative bg-transparent px-4 py-10 sm:px-6 lg:px-10"
+      >
+        <div className="mx-auto max-w-[1300px]">
+          <div className="mb-10 text-center">
+            <p className="mb-2 text-sm uppercase tracking-[0.25em] text-[#b77b80]">
+              Mes univers
+            </p>
+
+            <h2 className="font-serif text-3xl text-[#bd6475] sm:text-4xl">
+              Collection Signature
+            </h2>
+
+            <div className="mx-auto my-4 h-px w-20 bg-[#d9a5a8]" />
+
+            <p className="font-serif text-lg italic text-[#4c4145]">
+              Trois univers, trois personnalités, une même signature.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+            {collections.map((collection) => (
+              <Link
+                key={collection.name}
+                href={`/collection-signature/${collection.slug}`}
+                className="group relative overflow-hidden rounded-2xl"
+              >
+                <div className="aspect-[4/3] overflow-hidden">
+                  <img
+                    src={collection.image}
+                    alt={`Collection ${collection.name}`}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-4 pb-5 pt-12 text-center text-white">
+                  <h3 className="font-serif text-2xl italic">
+                    {collection.name}
+                  </h3>
+                  <p className="mt-1 text-sm">{collection.description}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-9 text-center">
+            <Link
+              href="/collection-signature"
+              className="inline-flex items-center gap-3 rounded-full bg-[#c9667a] px-8 py-3 text-white transition hover:bg-[#a94e63]"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              Découvrir la Collection Signature →
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+      </section>
+
+      {/* LES CRÉATIONS */}
+      <section
+        id="creations"
+        className="relative bg-transparent px-4 py-16 sm:px-6 lg:px-10"
+      >
+        <div className="mx-auto grid max-w-[1300px] items-center gap-10 lg:grid-cols-2">
+          <div className="overflow-hidden rounded-2xl">
+            <img
+              src="/images/creations/creations-presentoir.jpg"
+              alt="Créations artisanales Mes Boucles et Moi"
+              className="max-h-[420px] min-h-[280px] w-full object-cover"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
+
+          <div className="mb-10 text-center">
+            <h2 className="font-serif text-3xl text-[#bd6475] sm:text-4xl">
+              Les créations
+            </h2>
+
+            <div className="mx-auto my-4 h-px w-20 bg-[#d9a5a8]" />
+
+            <h3 className="mb-5 font-serif text-2xl italic text-[#754b52]">
+              Inspirez-vous, puis imaginez le vôtre ✨
+            </h3>
+
+            <p className="text-base leading-8 text-[#55484b]">
+              Découvrez les créations Mes Boucles et Moi et choisissez le modèle
+              qui vous ressemble. Une autre couleur ? Une finition dorée ou
+              argentée ? Une association différente ? La plupart des créations
+              sont réalisées à la demande et peuvent être personnalisées selon
+              vos envies.
+            </p>
+
+            <Link
+              href="/creation"
+              className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#c9667a] px-8 py-3 text-white transition hover:bg-[#a94e63]"
+            >
+              Découvrir les créations →
+            </Link>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* PERSONNALISATION */}
+      <section
+        id="personnalisation"
+        className="bg-transparent px-4 py-16 sm:px-6 lg:px-10"
+      >
+        <div className="mx-auto grid max-w-[1300px] items-center gap-10 lg:grid-cols-2">
+          <div className="overflow-hidden rounded-2xl">
+            <img
+              src="/images/personnalisation/atelier.jpg"
+              alt="Matériaux et couleurs pour personnaliser un bijou"
+              className="max-h-[420px] min-h-[280px] w-full object-cover"
+            />
+          </div>
+
+          <div className="text-center">
+            <p className="mb-2 text-sm uppercase tracking-[0.2em] text-[#b77b80]">
+              Votre imagination
+            </p>
+
+            <h2 className="font-serif text-3xl text-[#bd6475] sm:text-4xl">
+              Personnalisation
+            </h2>
+
+            <div className="mx-auto my-4 h-px w-20 bg-[#d9a5a8]" />
+
+            <h3 className="mb-5 font-serif text-2xl italic text-[#754b52]">
+              Un bijou qui vous ressemble
+            </h3>
+
+            <p className="leading-8 text-[#55484b]">
+              Une couleur, une forme, une idée… Créons ensemble le bijou qui
+              vous ressemble. Adaptez une création existante, choisissez vos
+              couleurs, vos finitions dorées ou argentées, ou imaginons ensemble
+              une création plus personnelle.
+            </p>
+
+            <Link
+              href="/personnalisation"
+              className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#c9667a] px-8 py-3 text-white transition hover:bg-[#a94e63]"
+            >
+              Imaginer mon bijou →
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* LES ENGAGEMENTS */}
+      <section className="border-y border-[#e9d8d4] px-4 py-8">
+        <div className="mx-auto grid max-w-[1300px] grid-cols-2 gap-6 text-center sm:grid-cols-3 lg:grid-cols-5">
+          {[
+            ["✧", "ARGENT 925", "de qualité"],
+            ["♡", "FAIT MAIN", "avec passion"],
+            ["✎", "PERSONNALISATION", "sur mesure"],
+            ["✿", "CRÉATIONS UNIQUES", "en petites séries"],
+            ["◇", "ENTREPRISE", "française"],
+          ].map(([icon, title, description]) => (
+            <div key={title}>
+              <span className="text-3xl text-[#a66c74]">{icon}</span>
+              <h3 className="mt-2 text-xs font-semibold tracking-wide text-[#754b52]">
+                {title}
+              </h3>
+              <p className="text-sm text-[#8d7779]">{description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </main>
   );
 }
