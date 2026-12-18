@@ -6,7 +6,7 @@ class Collection(models.Model):
     slug = models.SlugField(max_length=120, unique=True)
     description = models.TextField(blank=True)
     image = models.ImageField(
-        upload_to="jewelry_collections/images/",
+        upload_to="jewelry_collections/",
         blank=True,
         null=True
     )

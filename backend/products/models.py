@@ -8,7 +8,7 @@ class Category(models.Model):
     slug = models.SlugField(max_length=120, unique=True)
     description = models.TextField(blank=True)
     image = models.ImageField(
-        upload_to="categories/images/",
+        upload_to="categories/",
         blank=True,
         null=True
     )
@@ -49,7 +49,7 @@ class Product(models.Model):
     stock = models.PositiveIntegerField(default=0, verbose_name="Stock")
 
     image = models.ImageField(
-        upload_to="products/images/",
+        upload_to="products/",
         blank=True,
         null=True,
         verbose_name="Image principale"
