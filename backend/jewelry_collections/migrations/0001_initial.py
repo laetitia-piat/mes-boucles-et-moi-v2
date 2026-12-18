@@ -18,7 +18,7 @@ class Migration(migrations.Migration):
                 ('name', models.CharField(max_length=100, unique=True)),
                 ('slug', models.SlugField(max_length=120, unique=True)),
                 ('description', models.TextField(blank=True)),
-                ('image', models.ImageField(blank=True, null=True, upload_to='collections/images/')),
+                ('image', models.ImageField(blank=True, null=True, upload_to='jewelry_collections/images/')),
                 ('is_active', models.BooleanField(default=True)),
                 ('created_at', models.DateTimeField(auto_now_add=True)),
                 ('updated_at', models.DateTimeField(auto_now=True)),
