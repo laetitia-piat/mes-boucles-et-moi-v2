@@ -49,9 +49,6 @@ export default function ProductDetails({ product }: { product: Product }) {
 
         {/* Partie principale */}
         <div className="grid gap-6 lg:grid-cols-[1.3fr_0.8fr] xl:gap-10">
-          {/* ==================== */}
-          {/* GALERIE */}
-          {/* ==================== */}
           <section className="flex gap-4">
             {/* Grande image */}
             <div className="relative w-[80%] overflow-hidden rounded-md bg-[#f7f0ea]">
@@ -72,9 +69,7 @@ export default function ProductDetails({ product }: { product: Product }) {
             </div>
           </section>
 
-          {/* ==================== */}
           {/* INFORMATIONS */}
-          {/* ==================== */}
           <section>
             <h1 className="font-serif text-3xl italic lg:text-4xl">
               {product.name}
