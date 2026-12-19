@@ -1,6 +1,6 @@
 from rest_framework import generics
-from .models import Product
-from .serializers import ProductSerializer
+from .models import Category, Product
+from .serializers import CategorySerializer, ProductSerializer
 
 # recupère tous les produits actifs et leurs catégories et collections actives, ainsi 
 # que les avis associés pour les afficher dans la liste des produits et les détails d'un produit spécifique.
@@ -33,3 +33,7 @@ class ProductDetailView(generics.RetrieveAPIView):
         ).prefetch_related(
             "reviews"
         )
+
+class CategoryListView(generics.ListAPIView):
+    queryset = Category.objects.filter(is_active=True)
+    serializer_class = CategorySerializer

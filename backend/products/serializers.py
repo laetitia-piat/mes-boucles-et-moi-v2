@@ -34,6 +34,11 @@ class ProductSerializer(serializers.ModelSerializer):
         read_only=True
     )
 
+    category_slug = serializers.CharField(
+        source="category.slug",
+        read_only=True
+    )
+
     collection_name = serializers.CharField(
         source="collection.name",
         read_only=True,
@@ -65,6 +70,7 @@ class ProductSerializer(serializers.ModelSerializer):
             "is_featured",
             "category",
             "category_name",
+            "category_slug",
             "collection_name",
             "collection_slug",
             "average_rating",

@@ -17,9 +17,8 @@ export async function getProductsByCollection(
   return products.filter((product) => product.collection_slug === slug);
 }
 
-export async function getProductsByCategory(
-  categoryId: number,
-): Promise<Product[]> {
+export async function getProductsByCategory(slug: string): Promise<Product[]> {
   const products = await getProducts();
-  return products.filter((product) => product.category === categoryId);
+
+  return products.filter((product) => product.category_slug === slug);
 }

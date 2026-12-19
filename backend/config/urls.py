@@ -19,6 +19,10 @@ from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 
+from products.views import CategoryListView
+
+
+
 urlpatterns = [
     path('admin/', admin.site.urls),
 
@@ -27,6 +31,9 @@ urlpatterns = [
 
     # API des collections
     path("api/collections/", include("jewelry_collections.urls")),
+
+    # API des catégories
+    path("api/categories/", CategoryListView.as_view(), name="category-list"),
 ]
 
 if settings.DEBUG:
