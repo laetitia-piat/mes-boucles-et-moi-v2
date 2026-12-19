@@ -6,11 +6,11 @@ type ProductCardProps = {
   id: number;
   name: string;
   description: string;
-  price: number;
-  image: string;
-  reviews: number;
+  price: string;
+  image: string | null;
+  //reviews: number;
   link: string;
-  slug: string;
+  collection_slug: string | null;
 };
 
 export function ProductCard({
@@ -18,8 +18,8 @@ export function ProductCard({
   name,
   price,
   image,
-  reviews,
-  slug,
+  //reviews,
+  collection_slug,
 }: ProductCardProps) {
   return (
     <article className="max-w-xs group relative overflow-hidden rounded-lg border border-[#eeddd5] bg-[#fffaf7]">
@@ -33,12 +33,16 @@ export function ProductCard({
 
       <Link href={`/produit/${id}`}>
         <div className="relative aspect-[1.08/1] overflow-hidden bg-[#f4ebe5]">
-          <Image
-            src={image}
-            alt={name}
-            fill
-            className="object-contain transition duration-500 group-hover:scale-105"
-          />
+          {image ? (
+            <Image
+              src={image}
+              alt={name}
+              fill
+              unoptimized
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              className="object-contain transition duration-500 group-hover:scale-105"
+            />
+          ) : null}
         </div>
 
         <div className="px-3 py-3 text-center">
@@ -54,7 +58,7 @@ export function ProductCard({
                 />
               ))}
             </div>
-            <span className="text-[10px] text-[#4a4644]">({reviews})</span>
+            {/* <span className="text-[10px] text-[#4a4644]">({reviews})</span> */}
           </div>
         </div>
       </Link>
