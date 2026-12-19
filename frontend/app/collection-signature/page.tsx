@@ -35,7 +35,7 @@ const collectionPresentation: Record<
 
 async function CollectionSignatureContent() {
   const collections: Collection[] = await getCollections();
-  console.log("collections", collections);
+
   const orderedCollections = [...collections]
     .filter((collection) => collection.is_active)
     .sort((a, b) => {

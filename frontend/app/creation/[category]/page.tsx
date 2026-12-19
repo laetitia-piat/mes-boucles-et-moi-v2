@@ -23,7 +23,7 @@ async function CategoryPageContent({ params }: Props) {
   const { category } = await params;
 
   const products: Product[] = await getProductsByCategory(category);
-  console.log("Produits de la catégorie :", products);
+
   return (
     <main className="min-h-screen overflow-hidden text-[#182132]">
       <AnnouncementBar />

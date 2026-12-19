@@ -32,7 +32,7 @@ async function CollectionPageContent({ params }: Props) {
   }
 
   const products: Product[] = await getProductsByCollection(collection.slug);
-  console.log("Produits de la collection :", products);
+
   return (
     <main className="min-h-screen">
       <Header />
